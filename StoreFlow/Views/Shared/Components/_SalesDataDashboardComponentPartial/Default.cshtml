@@ -1,0 +1,57 @@
+﻿@model List<Order>
+
+<div class="col-md-8 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">
+                <i class="fas fa-table"></i>
+                Son Siparişler
+            </h4>
+            <div class="table-responsive" style="max-height: 350px;overflow-y: auto;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Müşteri</th>
+                            <th>Ürün</th>
+                            <th>Adet</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            var badgeClass = item.Status switch
+                            {
+                                "Hazırlanıyor" => "badge-primary",
+                                "Kargoya Verildi" => "badge-warning",
+                                "Teslim Edildi" => "badge-success",
+                                "İptal Edildi" => "badge-danger",
+                                "Beklemede" => "badge-info",
+                                _ => "badge-secondary"
+                            };
+
+                            <tr>
+                                <td class="font-weight-bold">
+                                    @item.OrderId
+                                </td>
+                                <td class="font-weight-bold">
+                                    @(item.Customer != null ? item.Customer.CustomerName + " " + item.Customer.CustomerSurname : "Müşteri bilgisi yok")
+                                </td>
+                                <td class="text-muted">
+                                    @(item.Product != null ? item.Product.ProductName : "Ürün bilgisi yok")
+                                </td>
+                                <td>
+                                    @item.OrderCount
+                                </td>
+                                <td>
+                                    <label class="badge @badgeClass badge-pill">@item.Status</label>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

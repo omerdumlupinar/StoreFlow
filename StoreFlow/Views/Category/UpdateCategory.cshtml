@@ -1,0 +1,30 @@
+﻿@model Category
+@{
+    ViewData["Title"] = "UpdateCategory";
+    Layout = "~/Views/Layout/Index.cshtml";
+}
+
+<div class="col-md-8 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Kategori Güncelle</h4>
+            <form class="forms-sample" method="post">
+                <input type="hidden" asp-for="CategoryId">
+                <div class="form-group">
+                    <label for="exampleInputUsername1">Kategori Adı</label>
+                    <input type="text" class="form-control" id="exampleInputUsername1" placeholder="Kategori Adı" asp-for="CategoryName">
+                </div>
+                <div class="form-group">
+                    <div class="form-check form-check-flat form-check-primary">
+                        <label class="form-check-label">
+                            <input type="checkbox" class="form-check-input" asp-for="CategoryStatus" >
+                            Kategori Aktif mi ?
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mr-2">Kaydet</button>
+                <a href="/Category/CategoryList" class="btn btn-light">İptal</a>
+            </form>
+        </div>
+    </div>
+</div>

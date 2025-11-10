@@ -1,0 +1,61 @@
+﻿
+@{
+    ViewData["Title"] = "ProductList";
+    Layout = "~/Views/Layout/Index.cshtml";
+}
+@model List<Product>
+
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title">
+            Ürün Listesi
+        </h3>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">Kategori</li>
+                <li class="breadcrumb-item active" aria-current="page"><a href="/Product/ProductList">Ürün Listesi</a></li>
+            </ol>
+        </nav>
+    </div>
+    <div class="row">
+        <div class="col-lg-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive" style="max-height: 394px;">
+                        <table class="table table-hover text-center">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Adı</th>
+                                    <th>Fiyat</th>
+                                    <th>Stok</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="fw-bold">@item.ProductId</td>
+                                        <td>@item.ProductName</td>
+                                        <td>@item.ProductPrice</td>
+                                        <td>@item.ProductStock</td>
+                                        <td>@item.Category.CategoryName</td>
+                                        <td>
+                                            <a href="/Product/UpdateProduct/@item.ProductId" class="btn btn-success badge-pill px-3" style="cursor:pointer">Güncelle</a>
+                                            <a href="/Product/DeleteProduct/@item.ProductId" class="btn btn-danger badge-pill px-3" style="cursor:pointer">Sil</a>
+                                        </td>
+                                    </tr>
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <a href="/Product/CreateProduct" class="btn btn-primary px-3 mt-3">Yeni Ürün Girişi</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
